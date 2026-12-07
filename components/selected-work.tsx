@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { Content } from "v0-cms/react"
 import { ArrowUpRight } from "lucide-react"
 
@@ -24,7 +25,7 @@ export function SelectedWork({ projects, playlistUrl }: SelectedWorkProps) {
   return (
     <section id="selected-work" className="scroll-mt-24 border-b border-border/70">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.17em] text-primary">Selected work</p>
             <h2 className="text-3xl font-medium tracking-[-0.04em] text-foreground sm:text-4xl">Scores &amp; credits</h2>
@@ -33,9 +34,26 @@ export function SelectedWork({ projects, playlistUrl }: SelectedWorkProps) {
             href={playlistUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-10 items-center gap-2 text-sm text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-primary"
+            aria-label="Explore the CINDARA – Ariladia Original Series playlist on YouTube"
+            className="group flex w-full max-w-md flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/70 sm:w-auto sm:flex-row"
           >
-            Explore the playlist <ArrowUpRight className="size-4" aria-hidden="true" />
+            <div className="relative aspect-video w-full shrink-0 overflow-hidden sm:aspect-auto sm:h-24 sm:w-36">
+              <Image
+                src="https://i.ytimg.com/vi/e2Y2tjEsBr0/hqdefault.jpg"
+                alt=""
+                fill
+                unoptimized
+                sizes="(max-width: 640px) 100vw, 144px"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 px-4 py-3">
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-primary">Playlist · 10 videos</span>
+              <span className="text-sm font-medium leading-snug text-foreground">CINDARA – Ariladia Original Series</span>
+              <span className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors group-hover:text-foreground">
+                Explore on YouTube <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </span>
+            </div>
           </a>
         </div>
 
