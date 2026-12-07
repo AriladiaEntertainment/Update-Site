@@ -1,34 +1,55 @@
-import { AnnouncementBanner } from "@/components/announcement-banner"
-import { Header } from "@/components/header"
-import { Hero } from "@/components/hero"
-import { About } from "@/components/about"
-import { FeaturedSeries } from "@/components/featured-series"
-import { Portfolio } from "@/components/portfolio"
-import { Studio } from "@/components/studio"
-import { Credits } from "@/components/credits"
-import { Contact } from "@/components/contact"
-import { Footer } from "@/components/footer"
-import { ScoringInitiative } from "@/components/scoring-initiative"
+import { ComposerAbout } from "@/components/composer-about"
+import { CreditsHighlight } from "@/components/credits-highlight"
+import { PortfolioHero } from "@/components/portfolio-hero"
+import { ProjectInquiry } from "@/components/project-inquiry"
+import { SelectedWork } from "@/components/selected-work"
+import { ServicesOverview } from "@/components/services-overview"
+import { SiteFooter } from "@/components/site-footer"
+import { SiteHeader } from "@/components/site-header"
+import { cms } from "@/lib/cms"
 
-export default function Home() {
+const playlistUrl = "https://www.youtube.com/playlist?list=PL9ut2XuK8-lF9nJlgDFzYnNEpmyHle5VL"
+
+export default async function Home() {
+  const entries = await cms.getEntries("selected-work")
+  const projects = entries
+    .filter((entry) => entry.data.status === "published")
+    .sort((first, second) => first.data.order - second.data.order)
+    .map((entry) => ({
+      slug: entry.slug,
+      title: entry.data.title,
+      shortTitle: entry.data.shortTitle,
+      kind: entry.data.kind,
+      format: entry.data.format,
+      year: entry.data.year,
+      role: entry.data.role,
+      videoId: entry.data.videoId,
+      videoUrl: entry.data.videoUrl,
+      imdbUrl: entry.data.imdbUrl,
+      body: entry.body,
+    }))
+  const featured = projects.find((project) => project.kind === "featured-score" && project.videoId)
+
+  if (!featured?.videoId) {
+    throw new Error("A published featured score with a YouTube video ID is required.")
+  }
+
   return (
-    <div
-      className="min-h-screen"
-      style={{ background: "radial-gradient(circle at top, #151821 0%, #020308 55%, #000 100%)" }}
-    >
-      <Header />
-      <main className="pt-[72px]">
-        <AnnouncementBanner />
-        <Hero />
-        <About />
-        <FeaturedSeries />
-        <Portfolio />
-        <Studio />
-        <Credits />
-        <ScoringInitiative />
-        <Contact />
+    <div className="min-h-screen bg-background text-foreground">
+      <SiteHeader />
+      <main>
+        <PortfolioHero
+          videoId={featured.videoId}
+          videoTitle={featured.shortTitle}
+          videoDescription={featured.body}
+        />
+        <SelectedWork projects={projects} playlistUrl={playlistUrl} />
+        <ServicesOverview />
+        <ComposerAbout />
+        <CreditsHighlight />
+        <ProjectInquiry />
       </main>
-      <Footer />
+      <SiteFooter />
     </div>
   )
 }
