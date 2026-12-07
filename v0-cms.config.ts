@@ -21,5 +21,13 @@ export default defineConfig({
         status: z.enum(["draft", "published"]).default("draft"),
       }),
     }),
+    about: defineCollection({
+      label: "About",
+      titleField: "title",
+      schema: z.object({
+        title: z.string().min(1),
+        status: z.enum(["draft", "published"]).default("draft"),
+      }),
+    }),
   },
 })

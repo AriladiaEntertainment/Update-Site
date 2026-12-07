@@ -11,7 +11,10 @@ import { cms } from "@/lib/cms"
 const playlistUrl = "https://www.youtube.com/playlist?list=PL9ut2XuK8-lF9nJlgDFzYnNEpmyHle5VL"
 
 export default async function Home() {
-  const entries = await cms.getEntries("selected-work")
+  const [entries, biography] = await Promise.all([
+    cms.getEntries("selected-work"),
+    cms.getEntry("about", "composer"),
+  ])
   const projects = entries
     .filter((entry) => entry.data.status === "published")
     .sort((first, second) => first.data.order - second.data.order)
@@ -34,6 +37,10 @@ export default async function Home() {
     throw new Error("A published featured score with a YouTube video ID is required.")
   }
 
+  if (!biography || biography.data.status !== "published") {
+    throw new Error("A published composer biography is required.")
+  }
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
@@ -45,7 +52,7 @@ export default async function Home() {
         />
         <SelectedWork projects={projects} playlistUrl={playlistUrl} />
         <ServicesOverview />
-        <ComposerAbout />
+        <ComposerAbout biography={biography.body} />
         <CreditsHighlight />
         <ProjectInquiry />
       </main>
