@@ -9,7 +9,7 @@ export function ServicesOverview() {
         <div className="max-w-2xl border-t border-border pt-5 md:border-t-0 md:border-l md:pl-8 md:pt-0">
           <h3 className="text-xl font-medium text-foreground">Original cinematic music composition</h3>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            The featured work is described as a modern cinematic orchestral score for film, games, and TV.
+            Cinematic orchestral scoring for film, games, and TV.
           </p>
         </div>
       </div>

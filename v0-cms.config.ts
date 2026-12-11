@@ -10,7 +10,9 @@ export default defineConfig({
       schema: z.object({
         title: z.string().min(1),
         shortTitle: z.string().min(1),
-        kind: z.enum(["featured-score", "imdb-credit"]),
+        kind: z.enum(["featured-series", "featured-score", "imdb-credit"]),
+        artworkUrl: fields.url().optional(),
+        seriwaveUrl: fields.url().optional(),
         format: z.string().optional(),
         year: z.string().optional(),
         role: z.string().optional(),

@@ -34,7 +34,7 @@ export function SelectedWork({ projects, playlistUrl }: SelectedWorkProps) {
             href={playlistUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Explore the CINDARA – Ariladia Original Series playlist on YouTube"
+            aria-label="Listen to more music from the CINDARA – Ariladia Original Series playlist on YouTube"
             className="group flex w-full max-w-md flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/70 sm:w-auto sm:flex-row"
           >
             <div className="relative aspect-video w-full shrink-0 overflow-hidden sm:aspect-auto sm:h-24 sm:w-36">
@@ -48,10 +48,10 @@ export function SelectedWork({ projects, playlistUrl }: SelectedWorkProps) {
               />
             </div>
             <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 px-4 py-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-primary">Playlist · 10 videos</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-primary">More music · 10 videos</span>
               <span className="text-sm font-medium leading-snug text-foreground">CINDARA – Ariladia Original Series</span>
               <span className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors group-hover:text-foreground">
-                Explore on YouTube <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                Listen on YouTube <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </span>
             </div>
           </a>

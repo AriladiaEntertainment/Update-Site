@@ -3,13 +3,13 @@
 
 :root {
   color-scheme: dark;
-  --background: #0b0d10;
-  --foreground: #f1f0ec;
-  --muted-foreground: #a7a9ab;
-  --primary: #c0a06a;
-  --primary-foreground: #0b0d10;
-  --card: #0b0d10;
-  --border: rgba(241, 240, 236, 0.15);
+  --background: #081521;
+  --foreground: #f2efe6;
+  --muted-foreground: rgba(242, 239, 230, 0.68);
+  --primary: #559592;
+  --primary-foreground: #081521;
+  --card: #1c2933;
+  --border: rgba(242, 239, 230, 0.14);
   --radius: 0.75rem;
 }
 
