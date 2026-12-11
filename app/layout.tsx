@@ -9,7 +9,7 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 
 export const metadata: Metadata = {
   title: "Ariladia Entertainment | Composer Tymar Miles",
-  description: "Cinematic orchestral scoring for film, games, and TV by composer Tymar Miles. Explore Lunareth and selected IMDb credits.",
+  description: "Discover CINDARA, the Ariladia original series featured on Seriwave, and explore cinematic scores by composer Tymar Miles.",
   generator: "v0.app",
   icons: {
     icon: [
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0b0d10",
+  themeColor: "#081521",
   colorScheme: "dark",
 }
 

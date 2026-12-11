@@ -15,14 +15,21 @@ export default async function Home() {
     cms.getEntries("selected-work"),
     cms.getEntry("about", "composer"),
   ])
-  const projects = entries
-    .filter((entry) => entry.data.status === "published")
+  const publishedEntries = entries.filter((entry) => entry.data.status === "published")
+  const featured = publishedEntries.find((entry) => entry.data.kind === "featured-series")
+
+  if (!featured || !featured.data.artworkUrl || !featured.data.seriwaveUrl) {
+    throw new Error("A published featured series with artwork and a Seriwave URL is required.")
+  }
+
+  const projects = publishedEntries
+    .filter((entry) => entry.data.kind !== "featured-series")
     .sort((first, second) => first.data.order - second.data.order)
     .map((entry) => ({
       slug: entry.slug,
       title: entry.data.title,
       shortTitle: entry.data.shortTitle,
-      kind: entry.data.kind,
+      kind: entry.data.kind === "imdb-credit" ? ("imdb-credit" as const) : ("featured-score" as const),
       format: entry.data.format,
       year: entry.data.year,
       role: entry.data.role,
@@ -31,12 +38,6 @@ export default async function Home() {
       imdbUrl: entry.data.imdbUrl,
       body: entry.body,
     }))
-  const featured = projects.find((project) => project.kind === "featured-score" && project.videoId)
-
-  if (!featured?.videoId) {
-    throw new Error("A published featured score with a YouTube video ID is required.")
-  }
-
   if (!biography || biography.data.status !== "published") {
     throw new Error("A published composer biography is required.")
   }
@@ -46,9 +47,10 @@ export default async function Home() {
       <SiteHeader />
       <main>
         <PortfolioHero
-          videoId={featured.videoId}
-          videoTitle={featured.shortTitle}
-          videoDescription={featured.body}
+          title={featured.data.shortTitle}
+          description={featured.body}
+          artworkUrl={featured.data.artworkUrl}
+          seriesUrl={featured.data.seriwaveUrl}
         />
         <SelectedWork projects={projects} playlistUrl={playlistUrl} />
         <ServicesOverview />
